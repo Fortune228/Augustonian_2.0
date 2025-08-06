@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LevelUP Programme - Informed Consent</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Add this style to specify Monotype Corsiva font for the electronic signature */
+        #electronicSignature {
+            font-family: 'Monotype Corsiva', cursive;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .intro-message {
+            background: #e8f4fd;
+            padding: 20px;
+            margin: 0;
+            border-bottom: 3px solid #3498db;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .section h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .section p {
+            text-align: justify;
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ffeaa7;
+            margin: 15px 0;
+        }
+
+        .contact-info {
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+        }
+
+        .consent-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 15px;
+            border: 3px solid #005BAA;
+        }
+
+        .consent-question {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 15px 25px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 200px;
+            text-align: left;
+        }
+
+        .radio-option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .radio-option input[type="radio"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .radio-option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 30px auto 0;
+            min-width: 200px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .thank-you-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>LevelUP Programme</h1>
+            <p>Informed Consent Document</p>
+        </div>
+
+        <div class="intro-message">
+            Please read through the information below carefully before providing or declining consent.
+        </div>
+
+        <div class="content">
+            <form id="consentForm">
+                <div class="section">
+                    <h3>(1) What is the research about?</h3>
+                    <p>You registered for the LevelUP Programme, offered by the Student Counselling Unit. The LevelUP Programme is a Resilience training initiative aimed at enhancing the resilience and mental wellbeing of our UP students. We are going to do research on this programme.</p>
+                </div>
+
+                <div class="section">
+                    <h3>(2) What is expected of you?</h3>
+                    <p>The LevelUP training programme comprises of a total of 4 sessions focused on providing knowledge and skills regarding six different resilience domains. You are required to complete a pre and post-training survey. The survey will comprise of a <strong>Resilience Questionnaire and two screening tools.</strong> The Resilience Questionnaire will help you measure your resilience and the screening tools are aimed at identifying whether you could benefit from other services offered at UP and providing you with information on how to access these services.</p>
+                    <p>You are also required to complete a feedback form after attending the training. This will provide valuable information on how we can improve the training going forward. You will receive a <strong>certificate of attendance if you attend all four training sessions and complete the pre and post training surveys.</strong></p>
+                </div>
+
+                <div class="section">
+                    <h3>(3) What your information will be used for?</h3>
+                    <p>The information from the pre and post surveys and the feedback form will be used by the Department of Student Affairs (e.g. Student Counselling Unit) for intervention and research purposes. The information will help us improve our service offerings and also communicate with other Departments and Units within the University on how we can better support our students through effective and innovative interventions. Faculty and institutional reports will be available in summarised format only and your feedback and data will remain anonymous at all times. This information may be used for research purposes, such as scientific articles or conference papers by UP staff involved in the LevelUP Programme. Once again, the data will be anonymous, no identifying details such as your name, surname or student number will be linked to your survey results and feedback form.</p>
+                </div>
+
+                <div class="section">
+                    <h3>(4) Who will have access to your information and what about confidentiality and anonymity?</h3>
+                    <p>A copy of research data will only be available to the LevelUP Programme team. Your survey results will be regarded as confidential and will only be available to UP staff. You will remain <strong>anonymous</strong> at all times, no identifying details such as your name, surname or student number will be linked to your survey results and feedback form. In addition, none of the personal feedback or comments shared during the training sessions will be made available to UP staff.</p>
+                </div>
+
+                <div class="section">
+                    <h3>(5) Can I withdraw from the LevelUP Programme at any point in time? Will I still have access to DSA and other support services at UP?</h3>
+                    <div class="highlight">
+                        <p>Participation in this training programme and completion of the surveys are <strong>completely voluntary</strong> and you may withdraw at any time. Please notify us by sending an email to levelup@up.ac.za should you decide to withdraw from the programme.</p>
+                    </div>
+                    <p>You are free to consult with Academic Success Coaches, staff at the Student Counselling Unit and Student Health Services or any other support service on campus even if you do not complete the LevelUP training programme and surveys.</p>
+                </div>
+
+                <div class="section">
+                    <h3>(6) What will happen to my information?</h3>
+                    <p>The research data will be stored securely on an online platform that is password protected and which has restricted user access for 15 years under University of Pretoria's regulations. Only LevelUP Programme staff will have access to the research data during this time.</p>
+                    <p>For more information about how we may use your information please read our Student Privacy Notice: <a href="https://www.up.ac.za/iGaPP-programme/article/2820091/student-privacy-notice" target="_blank">https://www.up.ac.za/iGaPP-programme/article/2820091/student-privacy-notice</a></p>
+                </div>
+
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p><strong>If you have any questions regarding the LevelUP Programme and/or research please email your queries to:</strong></p>
+                    <p><strong>Ms Ruqayya Seedat - levelUP@up.ac.za</strong><br>
+                    LevelUP Programme Founder and Manager<br>
+                    Student Counselling Unit<br>
+                    (Department of Student Affairs, University of Pretoria)</p>
+                </div>
+
+                <div class="consent-section">
+                    <div class="consent-question">
+                        Once you have read and understood the information above, please choose an option below: <span class="required">*</span>
+                    </div>
+
+                    <div class="radio-group">
+                        <label class="radio-option" for="consentYes">
+                            <input type="radio" id="consentYes" name="consent" value="yes" required>
+                            <span>I consent to participating in the LevelUP Resilience Training Programme and the LevelUP Research</span>
+                        </label>
+                        <label class="radio-option" for="consentNo">
+                            <input type="radio" id="consentNo" name="consent" value="no" required>
+                            <span>I do not consent to be part of the LevelUP research but I would like to still attend the LevelUP Training Programme</span>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentName">Name & Surname <span class="required">*</span></label>
+                        <input type="text" id="studentName" name="studentName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentNumber">Student Number <span class="required">*</span></label>
+                        <input type="text" id="studentNumber" name="studentNumber" required 
+                               pattern="u[0-9]{8}" 
+                               placeholder="u12345678"
+                               title="Student number must start with 'u' followed by exactly 8 digits (e.g., u12345678)"
+                               maxlength="9">
+                        <small style="color: #666; font-size: 0.9em; display: block; margin-top: 5px;">
+                            Format: u followed by 8 digits (e.g., u12345678)
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="idNumber">ID Number or Passport Number <span class="required">*</span></label>
+                        <input type="text" id="idNumber" name="idNumber" required 
+                               placeholder="Enter your ID number or passport number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dateField">Date <span class="required">*</span></label>
+                        <input type="date" id="dateField" name="dateField" required readonly
+                               style="background-color: #f8f9fa; cursor: not-allowed;">
+                        <small style="color: #666; font-size: 0.9em; display: block; margin-top: 5px;">
+                            Date will be automatically set to today's date
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required readonly
+                               style="background-color: #f8f9fa; cursor: not-allowed;">
+                        <small style="color: #666; font-size: 0.9em; display: block; margin-top: 5px;">
+                            Email will be automatically generated from your student number
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="electronicSignature">Electronic Signature <span class="required">*</span></label>
+                        <input type="text" id="electronicSignature" name="electronicSignature" required 
+                               placeholder="Type your full name and surname as your electronic signature">
+                        <small style="color: #666; font-size: 0.9em; display: block; margin-top: 5px;">
+                            By typing your Full name and surname, you are providing your electronic signature
+                        </small>
+                    </div>
+
+                    <div class="thank-you-message">
+                        <strong>Thank you for taking the time to complete this information and consent document.</strong><br>
+                        <strong>A copy of this document will be forwarded to your email address and will be stored in the LevelUP folder.</strong>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">Submit Consent Form</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2025 University of Pretoria - Student Counselling Unit</p>
+        </div>
+    </div>
+
+    <script>
+        // Radio button styling
+        document.querySelectorAll('input[name="consent"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll('.radio-option').forEach(option => {
+                    option.classList.remove('selected');
+                });
+                this.closest('.radio-option').classList.add('selected');
+            });
+        });
+
+        // Form validation and submission
+        document.getElementById('consentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = {
+                studentName: formData.get('studentName'),
+                studentNumber: formData.get('studentNumber'),
+                idNumber: formData.get('idNumber'),
+                dateField: formData.get('dateField'),
+                email: formData.get('email'),
+                consent: formData.get('consent'),
+                electronicSignature: formData.get('electronicSignature'),
+                timestamp: new Date().toLocaleString(),
+                ipAddress: 'N/A' // Would need server-side implementation for real IP
+            };
+
+            // Here you would send the data to SharePoint
+            // For now, we'll show a confirmation message
+            submitToSharePoint(data);
+        });
+
+        // Set today's date automatically
+        document.getElementById('dateField').value = new Date().toISOString().split('T')[0];
+
+        // Student number validation and email auto-population
+        document.getElementById('studentNumber').addEventListener('input', function(e) {
+            let value = e.target.value.toLowerCase();
+            
+            // Ensure it starts with 'u' and only contains u + digits
+            if (value && !value.startsWith('u')) {
+                value = 'u' + value.replace(/[^0-9]/g, '');
+            } else {
+                value = value.replace(/[^u0-9]/g, '');
+                // Ensure only one 'u' at the beginning
+                if (value.indexOf('u') > 0) {
+                    value = 'u' + value.replace(/u/g, '');
+                }
+            }
+            
+            // Limit to u + 8 digits maximum
+            if (value.length > 9) {
+                value = value.substring(0, 9);
+            }
+            
+            e.target.value = value;
+            
+            // Auto-populate email if student number is valid format
+            const emailField = document.getElementById('email');
+            if (/^u[0-9]{8}$/.test(value)) {
+                emailField.value = value + '@tuks.co.za';
+                emailField.style.backgroundColor = '#e8f5e8';
+            } else if (value.length > 1) {
+                emailField.value = '';
+                emailField.style.backgroundColor = '#fff3cd';
+            } else {
+                emailField.value = '';
+                emailField.style.backgroundColor = '#f8f9fa';
+            }
+        });
+
+        // Prevent manual editing of email field
+        document.getElementById('email').addEventListener('keydown', function(e) {
+            e.preventDefault();
+        });
+
+        document.getElementById('email').addEventListener('paste', function(e) {
+            e.preventDefault();
+        });
+
+        // Submit to Power Automate Flow
+        async function submitToSharePoint(data) {
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            // Replace this URL with your actual Power Automate HTTP trigger URL
+            const powerAutomateUrl = 'https://prod-197.westeurope.logic.azure.com:443/workflows/0e0f1ed57c1847699ae119dc2333983b/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=_FU2aLctdGsr2UAaIufhK27egN1HnoLV74MmSNyRcmA';
+
+            try {
+                const response = await fetch(powerAutomateUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    // Show success message
+                    showSuccessMessage(`Thank you, ${data.studentName}! Your consent form has been submitted successfully.`);
+                    
+                    // Reset form
+                    document.getElementById('consentForm').reset();
+                    document.querySelectorAll('.radio-option').forEach(option => {
+                        option.classList.remove('selected');
+                    });
+                } else {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+            } catch (error) {
+                console.error('Submission error:', error);
+                showErrorMessage('There was an error submitting your form. Please check your internet connection and try again.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Consent Form';
+            }
+        }
+
+        // Success message display
+        function showSuccessMessage(message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #28a745;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 1000;
+                font-weight: 500;
+                max-width: 400px;
+            `;
+            messageDiv.textContent = message;
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.remove();
+            }, 5000);
+        }
+
+        // Error message display
+        function showErrorMessage(message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #dc3545;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 1000;
+                font-weight: 500;
+                max-width: 400px;
+            `;
+            messageDiv.textContent = message;
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.remove();
+            }, 7000);
+        }
+    </script>
+</body>
+</html>
